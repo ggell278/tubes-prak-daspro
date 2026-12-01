@@ -15,7 +15,7 @@ struct mataKuliah {
 
 int main() {
     struct mahasiswa mhs = {0, 0.0};
-    struct mahasiswa daftar[MAX_MK];
+    struct mataKuliah daftar[MAX_MK];
 
     int jumlah = 0;
     int pilihan;
