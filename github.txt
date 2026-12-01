@@ -1,0 +1,16 @@
+# CARA KERJA GITHUB
+
+# kerja
+
+git checkout -b nama_branch // buat branch
+git switch Yoan // kalo udah ada branch
+git add .
+git commit -m "..."
+git push origin yoan
+
+# masuk ke main
+
+git checkout main
+git pull origin main
+git merge yoan
+git push origin main
