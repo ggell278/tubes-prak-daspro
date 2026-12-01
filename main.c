@@ -1,4 +1,5 @@
 #include <stdio.h>
+<<<<<<< HEAD
 #include "struktur.h"
 #include "fitur1_profil.h"
 #include "fitur2_rencana.h"
@@ -84,4 +85,9 @@ int main()
     } while (pilihan != 0);
 
     return 0;
+=======
+
+int main(){
+    printf("Hello world!");
+>>>>>>> main
 }
