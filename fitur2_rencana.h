@@ -23,6 +23,6 @@ void inputRencana(struct mataKuliah daftar[], int *jumlah) {
         scanf("%d", &daftar[idx].sks);
     }
 
-    *jumlah += banyak; // Update jumlah total MK menggunakan pointer
+    *jumlah += banyak; // Update jumlah total MK make pointer
     printf("\nBerhasil menyimpan %d mata kuliah!\n", banyak);
 }
