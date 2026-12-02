@@ -1,4 +1,4 @@
-#include <stdio.h>
+#include <stdio.h>pugi
 #include "fitur1_profil.h"
 
 #define MAX_MK 20
