@@ -3,6 +3,8 @@
 #define MAX_MK 20
 
 typedef struct {
+    char nama[50];
+    char nim[15];
     int totalSKS;
     float ipk;
 } Mahasiswa;
@@ -21,70 +23,89 @@ void hitungTarget(Mahasiswa mhs, MataKuliah daftar[], int jumlah);
 int hitungRekursif(MataKuliah daftar[], int n);
 void tampilkanTotalRekursif(MataKuliah daftar[], int jumlah);
 
+void menu(){
+    printf("\n===================================================\n");
+    printf("          APLIKASI PLANNER SKS MAHASISWA\n");
+    printf("===================================================\n");
+
+    printf("Halo! Selamat datang di Planner Akademik.\n\n");
+
+    printf("1. Input Profil Akademik Saat Ini\n");
+    printf("2. Tambah Rencana Mata Kuliah Semester Depan\n");
+    printf("3. Lihat Daftar Rencana Mata Kuliah\n");
+    printf("4. Simulasi Target IPK\n");
+    printf("5. Hitung Total SKS (Rekursif)\n");
+    printf("0. Keluar\n");
+
+    printf("===================================================\n");
+}
+
+void bersihkan(){  
+    while (getchar() != '\n'); //buang dan jangan simpan karakter yang != '\n' enter/baris baru
+}
+
 int main() {
     Mahasiswa mhs = {0, 0.0};
     MataKuliah daftar[MAX_MK];
 
     int jumlah = 0;
-    int pilihan;
+    int pilihan, input;
     int profilSudahDiisi = 0;
 
+    menu();
     do {
-        printf("\n===================================================\n");
-        printf("          APLIKASI PLANNER SKS MAHASISWA\n");
-        printf("===================================================\n");
-
-        printf("Halo! Selamat datang di Planner Akademik.\n\n");
-
-        printf("1. Input Profil Akademik Saat Ini\n");
-        printf("2. Tambah Rencana Mata Kuliah Semester Depan\n");
-        printf("3. Lihat Daftar Rencana Mata Kuliah\n");
-        printf("4. Simulasi Target IPK\n");
-        printf("5. Hitung Total SKS (Rekursif)\n");
-        printf("0. Keluar\n");
-
-        printf("===================================================\n");
         printf("Pilih menu: ");
-        scanf("%d", &pilihan);
+        input = scanf("%d", &pilihan);
+        bersihkan();
 
-        switch (pilihan) {
-            case 1:
-                inputProfil(&mhs);
+        if (input != 1) {
+            printf("%5s Input angka!\n", "[!]");
+            pilihan = -1;
+        } else {
+            switch (pilihan) {
+                case 1:
+                    inputProfil(&mhs);
 
-                if (mhs.totalSKS >= 0 && mhs.ipk >= 0 && mhs.ipk <= 4) {
-                    profilSudahDiisi = 1;
-                } else {
-                    profilSudahDiisi = 0;
-                }
-                break;
+                    if (mhs.totalSKS >= 0 && mhs.ipk >= 0 && mhs.ipk <= 4) {
+                        profilSudahDiisi = 1;
+                    } else {
+                        profilSudahDiisi = 0;
+                    }
+                    break;
 
-            case 2:
-                inputRencana(daftar, &jumlah);
-                break;
+                case 2:
+                    inputRencana(daftar, &jumlah);
+                    break;
 
-            case 3:
-                tampilkanRencana(daftar, jumlah);
-                break;
+                case 3:
+                    tampilkanRencana(daftar, jumlah);
+                    break;
 
-            case 4:
-                if (profilSudahDiisi == 0) {
-                    printf("\nMasukkan profil akademik terlebih dahulu!\n");
-                } else {
-                    hitungTarget(mhs, daftar, jumlah);
-                }
-                break;
+                case 4:
+                    if (profilSudahDiisi == 0) {
+                        printf("\nMasukkan profil akademik terlebih dahulu!\n");
+                    } else {
+                        hitungTarget(mhs, daftar, jumlah);
+                    }
+                    break;
 
-            case 5:
-                tampilkanTotalRekursif(daftar, jumlah);
-                break;
+                case 5:
+                    tampilkanTotalRekursif(daftar, jumlah);
+                    break;
 
-            case 0:
-                printf("\nTerima kasih telah menggunakan Planner SKS!\n");
-                break;
+                case 0:
+                    printf("%7s Terima kasih telah menggunakan Planner SKS!\n", "[^v^]");
+                    break;
 
-            default:
-                printf("\nPilihan tidak tersedia!\n");
+                default:
+                    printf("%5s Pilihan tidak tersedia!\n", "[!]");
+            }
         }
+
+        if (pilihan >= 1 && pilihan <= 5){
+            menu();
+        }
+        printf("\n");
 
     } while (pilihan != 0);
 
@@ -93,12 +114,42 @@ int main() {
 
 /* 1. Input SKS dan IPK saat ini */
 void inputProfil(Mahasiswa *mhs) {
-    printf("\n--- Input Profil Akademik ---\n");
-    printf("Total SKS yang sudah ditempuh : ");
-    scanf("%d", &mhs->totalSKS);
+    int input;
 
-    printf("IPK saat ini (0.0 - 4.0)      : ");
-    scanf("%f", &mhs->ipk);
+    printf("\n------- Input Profil Akademik -------\n");
+    printf("%-15s : ",  "Nama Mahasiswa");
+    fgets(mhs->nama, sizeof(mhs->nama), stdin);
+
+    printf("%-15s : ",  "NIM");
+    fgets(mhs->nim, sizeof(mhs->nim), stdin);
+
+    printf("\n");
+
+    do {
+        printf("%-29s : ", "Total SKS yang sudah ditempuh");
+        input = scanf("%d", &mhs->totalSKS);
+        bersihkan();
+
+        if (input != 1) {
+            printf("%5s Input angka!\n", "[!]");
+        } else if (mhs->totalSKS <= 0) {
+            printf("%5s Angka harus lebih besar dari 0 !\n", "[!]");
+            input = 0;
+        }
+    } while (input != 1);
+
+    do {
+        printf("%-29s : ", "IPK saat ini (0.0 - 4.0)");
+        input = scanf("%f", &mhs->ipk);
+        bersihkan();
+
+        if (input != 1) {
+            printf("%5s Input angka!\n", "[!]");
+        } else if (mhs->ipk < 0) {
+            printf("%5s Angka tidak boleh negatif!\n", "[!]");
+            input = 0;
+        }
+    } while (input != 1);
 
     printf("Profil berhasil disimpan!\n");
 }
@@ -134,7 +185,7 @@ void tampilkanRencana(MataKuliah daftar[], int jumlah) {
 
     for (int i = 0; i < jumlah; i++) {
         printf("%d. %s | %d SKS | Target Nilai: %.2f\n",
-               i + 1, daftar[i].nama, daftar[i].sks, daftar[i].targetNilai);
+            i + 1, daftar[i].nama, daftar[i].sks, daftar[i].targetNilai);
     }
 }
 

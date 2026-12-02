@@ -3,6 +3,8 @@
 # kerja
 
 git checkout -b nama_branch // buat branch
+
+git pull origin main
 git switch Yoan // kalo udah ada branch
 git add .
 git commit -m "..."
