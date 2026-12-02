@@ -31,10 +31,10 @@ void menu(){
     printf("Halo! Selamat datang di Planner Akademik.\n\n");
 
     printf("1. Input Profil Akademik Saat Ini\n");
-    printf("2. Tambah Rencana Mata Kuliah Semester Depan\n");
-    printf("3. Lihat Daftar Rencana Mata Kuliah\n");
-    printf("4. Simulasi Target IPK\n");
-    printf("5. Hitung Total SKS (Rekursif)\n");
+    printf("2. Lihat Profil Akademik\n");
+    printf("3. Tambah Rencana Mata Kuliah Semester Depan\n");
+    printf("4. Daftar Rencana Mata Kuliah\n");
+    printf("5. Simulasi Target IPK\n");
     printf("0. Keluar\n");
 
     printf("===================================================\n");
@@ -72,25 +72,30 @@ int main() {
                         profilSudahDiisi = 0;
                     }
                     break;
-
+                
                 case 2:
-                    inputRencana(daftar, &jumlah);
+                    printf("Ayam\n");
                     break;
 
                 case 3:
-                    tampilkanRencana(daftar, jumlah);
-                    break;
-
-                case 4:
-                    if (profilSudahDiisi == 0) {
-                        printf("\nMasukkan profil akademik terlebih dahulu!\n");
+                if (profilSudahDiisi == 0) {
+                        printf("%5s Masukkan profil akademik terlebih dahulu!\n", "[!]");
                     } else {
-                        hitungTarget(mhs, daftar, jumlah);
+                        inputRencana(daftar, &jumlah);
                     }
                     break;
 
+                case 4:
+                    tampilkanRencana(daftar, jumlah);
+                    break;
+
                 case 5:
-                    tampilkanTotalRekursif(daftar, jumlah);
+                tampilkanRencana(daftar, jumlah);
+                    if (profilSudahDiisi == 0) {
+                        printf("%5s Masukkan profil akademik terlebih dahulu!\n", "[!]");
+                    } else {
+                        hitungTarget(mhs, daftar, jumlah);
+                    }
                     break;
 
                 case 0:
@@ -166,11 +171,34 @@ void inputRencana(MataKuliah daftar[], int *jumlah) {
     printf("%-23s : ", "Nama Mata Kuliah");
     scanf(" %[^\n]", daftar[*jumlah].nama);
 
-    printf("%-23s : ", "Jumlah SKS");
-    scanf("%d", &daftar[*jumlah].sks);
+    do {
+        printf("%-23s : ", "Jumlah SKS");
+        input = scanf("%d", &daftar[*jumlah].sks);
+        bersihkan();
 
-    printf("%-23s : ", "Target Nilai (0.0-4.0)");
-    scanf("%f", &daftar[*jumlah].targetNilai);
+        if (input != 1){
+            printf("%5s Input angka!\n", "[!]");
+        } else if (daftar[*jumlah].sks <= 0) {
+            printf("%5s Angka harus lebih besar dari 0\n", "[!]");
+            input = 0;
+        }
+    } while (input != 1);
+
+    do {
+        printf("%-23s : ", "Target Nilai (0.0-4.0)");
+        input = scanf("%f", &daftar[*jumlah].targetNilai);
+        bersihkan();
+
+        if (input != 1){
+            printf("%5s Input angka!\n", "[!]");
+        } else if (daftar[*jumlah].targetNilai < 0) {
+            printf("%5s Angka tidak boleh negatif!\n", "[!]");
+            input = 0;
+        } else if (daftar[*jumlah].targetNilai > 4) {
+            printf("%5s Nilai hanya di rentang 0.00 - 4.00\n", "[!]");
+            input = 0;
+        }
+    } while (input != 1);
 
     (*jumlah)++; // Menambah jumlah mata kuliah yang tersimpan
     printf("Mata kuliah berhasil ditambahkan!\n");
@@ -185,17 +213,17 @@ void tampilkanRencana(MataKuliah daftar[], int jumlah) {
     }
 
     printf("\n");
-    printf("%-5s %-20s %-7s %-15s \n", "No.", "Mata Kuliah", "Jumlah", "Target Nilai");
+    printf("%-5s %-20s %10s %15s \n", "No.", "Mata Kuliah", "Jumlah", "Target Nilai");
     for (int i = 0; i < jumlah; i++) {
-        printf("%5d. %-20s | %-5d SKS | Target Nilai: %.2f\n",
-            i + 1, daftar[i].nama, daftar[i].sks, daftar[i].targetNilai);
+        printf("%-5d %-20s %5d %-7s %.2f\n",
+            i + 1, daftar[i].nama, daftar[i].sks, "SKS", daftar[i].targetNilai);
     }
 }
 
 /* 4. Hitung prediksi IPS dan IPK baru */
 void hitungTarget(Mahasiswa mhs, MataKuliah daftar[], int jumlah) {
     if (jumlah == 0) {
-        printf("\nTambahkan rencana mata kuliah terlebih dahulu!\n");
+        printf("\n%5s Tambahkan rencana mata kuliah terlebih dahulu!\n", "[!]");
         return;
     }
 
@@ -230,5 +258,5 @@ int hitungRekursif(MataKuliah daftar[], int n) {
 /* 5. Tampilkan total SKS dari fungsi rekursif */
 void tampilkanTotalRekursif(MataKuliah daftar[], int jumlah) {
     int total = hitungRekursif(daftar, jumlah);
-    printf("\nTotal SKS Rencana (Rekursif): %d SKS\n", total);
+    printf("\nTotal SKS Rencana : %d SKS\n", total);
 }
