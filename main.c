@@ -1,6 +1,4 @@
 #include <stdio.h>
-// #include "fitur1_profil.h"
-#include "rencana.h"
 
 #define MAX_MK 20
 
