@@ -4,7 +4,7 @@
 #define MAX_MK 20
 
 // Struktur data mahasiswa
-typedef struct mahasiswa {
+typedef struct Mahasiswa {
     int totalSKS;
     float ipk;
 } Mahasiswa;

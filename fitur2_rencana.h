@@ -1,7 +1,6 @@
 #ifndef FITUR2_INPUTRENCANA_H
 #define FITUR2_INPUTRENCANA_H
 
-#include <stdio.h>
 #include "struct.h"
 
 // Membersihkan sisa karakter input

@@ -154,7 +154,7 @@ int main()
             }
         }
 
-        if (pilihan >= 1 && pilihan <= 5)
+        if (pilihan >= 1 && pilihan <= 6)
             menu();
 
         printf("\n");
