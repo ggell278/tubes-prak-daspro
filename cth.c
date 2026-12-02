@@ -156,19 +156,20 @@ void inputProfil(Mahasiswa *mhs) {
 
 /* 2. Tambah mata kuliah ke dalam array */
 void inputRencana(MataKuliah daftar[], int *jumlah) {
+    int input;
     if (*jumlah >= MAX_MK) {
         printf("\nDaftar mata kuliah sudah penuh!\n");
         return;
     }
 
     printf("\n--- Tambah Mata Kuliah ---\n");
-    printf("Nama Mata Kuliah       : ");
+    printf("%-23s : ", "Nama Mata Kuliah");
     scanf(" %[^\n]", daftar[*jumlah].nama);
 
-    printf("Jumlah SKS             : ");
+    printf("%-23s : ", "Jumlah SKS");
     scanf("%d", &daftar[*jumlah].sks);
 
-    printf("Target Nilai (0.0-4.0) : ");
+    printf("%-23s : ", "Target Nilai (0.0-4.0)");
     scanf("%f", &daftar[*jumlah].targetNilai);
 
     (*jumlah)++; // Menambah jumlah mata kuliah yang tersimpan
@@ -177,14 +178,16 @@ void inputRencana(MataKuliah daftar[], int *jumlah) {
 
 /* 3. Tampilkan semua mata kuliah yang sudah diinput */
 void tampilkanRencana(MataKuliah daftar[], int jumlah) {
-    printf("\n--- Daftar Rencana Mata Kuliah ---\n");
+    printf("\n----------- Daftar Rencana Mata Kuliah -----------\n");
     if (jumlah == 0) {
-        printf("Belum ada mata kuliah yang ditambahkan.\n");
+        printf("%5s Belum ada mata kuliah yang ditambahkan.\n", "[!]");
         return;
     }
 
+    printf("\n");
+    printf("%-5s %-20s %-7s %-15s \n", "No.", "Mata Kuliah", "Jumlah", "Target Nilai");
     for (int i = 0; i < jumlah; i++) {
-        printf("%d. %s | %d SKS | Target Nilai: %.2f\n",
+        printf("%5d. %-20s | %-5d SKS | Target Nilai: %.2f\n",
             i + 1, daftar[i].nama, daftar[i].sks, daftar[i].targetNilai);
     }
 }
