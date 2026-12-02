@@ -1,4 +1,4 @@
-void tampilkanRencana() {
+:void tampilkanRencana() {
     printf("\n===== DAFTAR RENCANA MATA KULIAH =====\n");
 
     if (jumlahMK == 0) {
